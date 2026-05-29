@@ -24,7 +24,6 @@ body{
   background:#000;
 }
 
-/* ── FONDO GRADIENTE ── */
 #glass-bg{
   position:fixed;inset:0;
   background:linear-gradient(270deg,#0f0f0f,#1a0033,#002b5b,#33001a);
@@ -33,12 +32,9 @@ body{
   z-index:0;
 }
 @keyframes gradientBG{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+  0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}
 }
 
-/* ── PARTÍCULAS ── */
 .particle{
   position:fixed;border-radius:50%;
   background:rgba(255,255,255,0.15);
@@ -51,14 +47,12 @@ body{
   100%{transform:translateY(0) translateX(0);}
 }
 
-/* ── CONTENEDOR PRINCIPAL ── */
 #app{
   position:relative;z-index:2;
   min-height:100vh;
   display:grid;
   grid-template-rows:auto auto 1fr auto;
-  grid-template-columns:1fr;
-  padding:0 0 120px 0;
+  padding:0 0 160px 0;
 }
 
 /* ── TOP BAR ── */
@@ -71,7 +65,6 @@ body{
   flex-wrap:wrap;
 }
 
-/* Reloj + fecha */
 #clockbox{
   display:flex;flex-direction:column;align-items:flex-start;
   background:rgba(0,0,0,0.45);
@@ -86,12 +79,8 @@ body{
   color:var(--cyan);
   text-shadow:0 0 10px var(--cyan);
 }
-#datestr{
-  font-size:0.7rem;color:#ffffffaa;
-  margin-top:1px;letter-spacing:1px;text-transform:uppercase;
-}
+#datestr{font-size:0.7rem;color:#ffffffaa;margin-top:1px;letter-spacing:1px;text-transform:uppercase;}
 
-/* Clima */
 #weather-widget{
   display:flex;align-items:center;gap:10px;
   background:rgba(0,0,0,0.45);
@@ -106,88 +95,44 @@ body{
 #weather-desc{font-size:0.7rem;color:#ffffffaa;text-transform:capitalize;}
 #weather-city{font-size:0.65rem;color:#ffffff66;letter-spacing:.5px;}
 
-/* ── ANIMACIÓN ESCALONADA ── */
-.reveal{
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .6s ease, transform .6s ease;
-}
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0);
-}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
 @keyframes glow{from{filter:drop-shadow(0 0 8px #ff00ff);}to{filter:drop-shadow(0 0 20px #00c6ff);}}
 
-/* ── TÍTULO ── */
-#header{
-  text-align:center;
-  padding:10px 20px 0;
-}
+#header{text-align:center;padding:10px 20px 0;}
 h1{
   font-family:'Playfair Display',serif;
   font-size:clamp(1.6rem,4.5vw,3.2rem);font-weight:700;
   background:linear-gradient(90deg,#ff00ff,#00c6ff,#ff0080);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   animation:glow 3s infinite alternate;
-  letter-spacing:.02em;
-  line-height:1.2;
+  letter-spacing:.02em;line-height:1.2;
 }
-#frase{
-  margin-top:6px;font-size:1rem;
-  color:#ffffffcc;
-  text-shadow:0 0 10px rgba(255,255,255,0.4);
-}
-/* ── BARRA DE BÚSQUEDA ── */
-#search-section{
-  display:flex;justify-content:center;
-  padding:20px 20px 0;
-}
+#frase{margin-top:6px;font-size:1rem;color:#ffffffcc;text-shadow:0 0 10px rgba(255,255,255,0.4);}
+
+#search-section{display:flex;justify-content:center;padding:20px 20px 0;}
 #search-form{
   display:flex;align-items:center;
-  width:100%;max-width:520px;
-  height:34px;
+  width:100%;max-width:520px;height:34px;
   background:rgba(0,0,0,0.45);
   border:1px solid rgba(162,78,255,0.4);
-  border-radius:50px;
-  padding:0 4px 0 16px;
-  box-shadow:0 0 16px rgba(162,78,255,0.2);
-  transition:.3s;
+  border-radius:50px;padding:0 4px 0 16px;
+  box-shadow:0 0 16px rgba(162,78,255,0.2);transition:.3s;
 }
-#search-form:focus-within{
-  border-color:var(--purple);
-  box-shadow:0 0 24px rgba(162,78,255,0.45);
-}
-#search-input{
-  flex:1;background:transparent;border:none;outline:none;
-  color:#fff;font-family:'Poppins',sans-serif;
-  font-size:.82rem;line-height:1;
-}
+#search-form:focus-within{border-color:var(--purple);box-shadow:0 0 24px rgba(162,78,255,0.45);}
+#search-input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Poppins',sans-serif;font-size:.82rem;}
 #search-input::placeholder{color:#ffffff44;}
 #search-btn{
   background:linear-gradient(135deg,#a24eff,#ff00c8);
-  border:none;border-radius:40px;
-  height:26px;padding:0 14px;color:#fff;
+  border:none;border-radius:40px;height:26px;padding:0 14px;color:#fff;
   font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:600;
-  cursor:pointer;transition:.2s;
-  box-shadow:0 0 8px rgba(162,78,255,0.45);
+  cursor:pointer;transition:.2s;box-shadow:0 0 8px rgba(162,78,255,0.45);
 }
 #search-btn:hover{transform:scale(1.05);box-shadow:0 0 16px rgba(162,78,255,0.8);}
 
-/* ── FRASE MOTIVACIONAL ── */
-#motivacion-box{
-  text-align:center;
-  padding:14px 20px 0;
-}
-#motivacion{
-  font-size:.85rem;
-  color:#ffffffaa;
-  font-style:italic;
-  max-width:480px;
-  margin:0 auto;
-  line-height:1.5;
-}
+#motivacion-box{text-align:center;padding:14px 20px 0;}
+#motivacion{font-size:.85rem;color:#ffffffaa;font-style:italic;max-width:480px;margin:0 auto;line-height:1.5;}
 
 /* ── IMAGEN ── */
 .main-image{
@@ -205,7 +150,7 @@ h1{
   100%{transform:translateX(-50%) translateY(0);}
 }
 
-/* ── DOCK INFERIOR ── */
+/* ── DOCK ── */
 #dock{
   position:fixed;bottom:18px;left:50%;
   transform:translateX(-50%);
@@ -220,12 +165,16 @@ h1{
   flex-wrap:nowrap;
   overflow-x:auto;
   max-width:calc(100vw - 32px);
+  scrollbar-width:none;
 }
+#dock::-webkit-scrollbar{display:none;}
+
 .dock-item{
   display:flex;flex-direction:column;align-items:center;gap:4px;
   text-decoration:none;
   transition:.2s cubic-bezier(.34,1.56,.64,1);
   flex-shrink:0;
+  position:relative;
 }
 .dock-item:hover{transform:translateY(-10px) scale(1.2);}
 .dock-img{
@@ -233,27 +182,137 @@ h1{
   background:rgba(150,0,255,0.25);
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;
-  box-shadow:0 4px 14px rgba(0,0,0,0.4);
-  transition:.2s;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);transition:.2s;
 }
 .dock-item:hover .dock-img{box-shadow:0 0 16px var(--purple);}
 .dock-img img{width:26px;height:26px;object-fit:contain;}
-.dock-label{
-  font-size:.6rem;color:#ffffffaa;
-  letter-spacing:.3px;
-  opacity:0;transition:.15s;
-}
+.dock-label{font-size:.6rem;color:#ffffffaa;letter-spacing:.3px;opacity:0;transition:.15s;}
 .dock-item:hover .dock-label{opacity:1;}
 
-/* ── RESPONSIVE ── */
+/* Botón eliminar en dock items custom */
+.dock-item .del-btn{
+  display:none;
+  position:absolute;top:-6px;right:-6px;
+  width:16px;height:16px;border-radius:50%;
+  background:#ff3366;border:none;color:#fff;
+  font-size:10px;line-height:16px;text-align:center;
+  cursor:pointer;z-index:20;
+  box-shadow:0 0 6px rgba(255,51,102,0.7);
+}
+.dock-item.custom:hover .del-btn{display:flex;align-items:center;justify-content:center;}
+
+/* Botón agregar */
+#add-dock-btn{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;flex-shrink:0;
+  transition:.2s cubic-bezier(.34,1.56,.64,1);
+}
+#add-dock-btn:hover{transform:translateY(-10px) scale(1.2);}
+#add-dock-btn .dock-img{
+  background:rgba(0,255,204,0.1);
+  border:1.5px dashed rgba(0,255,204,0.5);
+}
+#add-dock-btn:hover .dock-img{box-shadow:0 0 16px var(--cyan);}
+#add-dock-btn .add-icon{font-size:1.4rem;color:var(--cyan);line-height:1;}
+#add-dock-btn .dock-label{opacity:1;color:var(--cyan);}
+
+/* ── MODAL AGREGAR ── */
+#modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(6px);
+  z-index:100;
+  align-items:center;justify-content:center;
+}
+#modal-overlay.open{display:flex;}
+#modal{
+  background:rgba(20,0,40,0.95);
+  border:1px solid rgba(162,78,255,0.5);
+  border-radius:20px;
+  padding:28px 24px;
+  width:90%;max-width:340px;
+  box-shadow:0 0 40px rgba(162,78,255,0.4);
+  display:flex;flex-direction:column;gap:14px;
+}
+#modal h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-align:center;
+}
+.modal-input{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(162,78,255,0.35);
+  border-radius:10px;
+  padding:10px 14px;
+  color:#fff;font-family:'Poppins',sans-serif;font-size:.85rem;
+  outline:none;transition:.2s;width:100%;
+}
+.modal-input:focus{border-color:var(--purple);box-shadow:0 0 12px rgba(162,78,255,0.4);}
+.modal-input::placeholder{color:#ffffff44;}
+#modal-actions{display:flex;gap:10px;}
+#modal-cancel{
+  flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:10px;padding:9px;color:#ffffffaa;
+  font-family:'Poppins',sans-serif;font-size:.8rem;cursor:pointer;transition:.2s;
+}
+#modal-cancel:hover{background:rgba(255,255,255,0.15);}
+#modal-save{
+  flex:1;background:linear-gradient(135deg,#a24eff,#ff00c8);
+  border:none;border-radius:10px;padding:9px;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;
+  box-shadow:0 0 12px rgba(162,78,255,0.5);
+}
+#modal-save:hover{transform:scale(1.03);box-shadow:0 0 20px rgba(162,78,255,0.8);}
+
+/* ── RESPONSIVE MOBILE ── */
 @media(max-width:600px){
-  #topbar{flex-direction:column;align-items:center;}
-  h1{font-size:1.8rem;}
-  #frase{font-size:.95rem;}
-  .main-image{max-height:58vh;}
-  .dock-img{width:36px;height:36px;}
+  #topbar{
+    flex-direction:column;
+    align-items:center;
+    padding:14px 16px 10px;
+    gap:10px;
+  }
+  #clockbox{align-items:center;}
+  #weather-widget{justify-content:center;min-width:unset;width:100%;max-width:280px;}
+
+  h1{font-size:1.5rem;}
+  #frase{font-size:.9rem;}
+
+  #search-form{height:40px;}
+  #search-input{font-size:.85rem;}
+  #search-btn{height:32px;padding:0 16px;font-size:.8rem;}
+
+  /* Imagen más pequeña y desplazada a la derecha en móvil */
+  .main-image{
+    max-height:52vh;
+    left:65%;
+    bottom:80px;
+  }
+
+  /* Dock en móvil: cuadrícula 2 filas */
+  #dock{
+    bottom:10px;
+    border-radius:20px;
+    padding:10px 12px;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    max-width:calc(100vw - 20px);
+    max-height:130px;
+    overflow-y:hidden;
+    overflow-x:hidden;
+  }
+  .dock-img{width:38px;height:38px;border-radius:10px;}
   .dock-img img{width:22px;height:22px;}
-  #clock{font-size:1.1rem;}
+  .dock-label{font-size:.55rem;opacity:1 !important;color:#ffffff66;}
+  .dock-item:hover{transform:translateY(-4px) scale(1.1);}
+  #add-dock-btn .dock-label{opacity:1;}
+
+  #app{padding:0 0 180px 0;}
+
+  #clock{font-size:1.2rem;}
 }
 </style>
 </head>
@@ -261,31 +320,22 @@ h1{
 
 <div id="glass-bg"></div>
 
-<!-- Partículas -->
 <script>
 for(let i=0;i<50;i++){
   let p=document.createElement("div");
   p.className="particle";
-  let size=Math.random()*4+2;
-  p.style.width=size+"px";p.style.height=size+"px";
-  p.style.left=Math.random()*100+"vw";
-  p.style.top=Math.random()*100+"vh";
-  p.style.animationDuration=(Math.random()*8+4)+"s";
+  let s=Math.random()*4+2;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${Math.random()*8+4}s`;
   document.body.appendChild(p);
 }
 </script>
 
 <div id="app">
-
-  <!-- TOP BAR -->
   <div id="topbar" class="reveal">
-    <!-- Reloj + fecha -->
     <div id="clockbox">
       <div id="clock">--:--:--</div>
       <div id="datestr">cargando...</div>
     </div>
-
-    <!-- Clima -->
     <div id="weather-widget">
       <div id="weather-icon">⏳</div>
       <div id="weather-info">
@@ -297,41 +347,29 @@ for(let i=0;i<50;i++){
     </div>
   </div>
 
-  <!-- TÍTULO -->
   <div id="header" class="reveal">
     <h1>Bienvenido Edrei</h1>
     <div id="frase"></div>
   </div>
 
-  <!-- BÚSQUEDA -->
   <div id="search-section" class="reveal">
     <div id="search-form">
-      <input id="search-input" type="text" placeholder="Buscar en Google..." autocomplete="off" />
+      <input id="search-input" type="text" placeholder="Buscar en Google..." autocomplete="off"/>
       <button id="search-btn" onclick="doSearch()">Buscar</button>
     </div>
   </div>
 
-  <!-- FRASE MOTIVACIONAL -->
   <div id="motivacion-box" class="reveal">
     <div id="motivacion">✨ Cargando frase del día...</div>
   </div>
-
 </div>
 
-<!-- IMAGEN ALEATORIA (elige una de las 3 al abrir) -->
+<!-- IMAGEN ALEATORIA -->
 <img id="main-img" class="main-image">
-<script>
-  const imagenes = [
-    "https://i.ibb.co/wrFWLrFW/Jenna-Or.png",
-    "https://i.ibb.co/wFjcrRgR/Jenna-Or2.png",
-    "https://i.ibb.co/jZbyPRp4/Jenna-Or3.png"
-  ];
-  const aleatoria = imagenes[Math.floor(Math.random() * imagenes.length)];
-  document.getElementById("main-img").src = aleatoria;
-</script>
 
-<!-- DOCK INFERIOR -->
+<!-- DOCK -->
 <div id="dock">
+  <!-- Fijos -->
   <a class="dock-item" href="https://www.google.com" target="_blank">
     <div class="dock-img"><img src="https://www.google.com/favicon.ico" alt="Google"></div>
     <span class="dock-label">Google</span>
@@ -364,146 +402,184 @@ for(let i=0;i<50;i++){
     <div class="dock-img"><img src="https://static.canva.com/static/images/favicon.ico" alt="Canva"></div>
     <span class="dock-label">Canva</span>
   </a>
+  <!-- Accesos custom se insertan aquí por JS -->
+  <div id="custom-dock-items"></div>
+  <!-- Botón agregar -->
+  <div id="add-dock-btn" onclick="abrirModal()">
+    <div class="dock-img"><span class="add-icon">＋</span></div>
+    <span class="dock-label">Agregar</span>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay">
+  <div id="modal">
+    <h3>Agregar acceso directo</h3>
+    <input class="modal-input" id="modal-nombre" type="text" placeholder="Nombre (ej: Spotify)"/>
+    <input class="modal-input" id="modal-url" type="url" placeholder="URL (ej: https://spotify.com)"/>
+    <div id="modal-actions">
+      <button id="modal-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button id="modal-save" onclick="guardarAcceso()">Guardar</button>
+    </div>
+  </div>
 </div>
 
 <script>
-/* ── ANIMACIÓN ESCALONADA AL CARGAR ── */
-window.addEventListener("load", () => {
-  const els = document.querySelectorAll(".reveal");
-  els.forEach((el, i) => {
-    setTimeout(() => el.classList.add("visible"), 150 + i * 200);
+/* ── IMAGEN ALEATORIA ── */
+const imagenes = [
+  "https://i.ibb.co/wrFWLrFW/Jenna-Or.png",
+  "https://i.ibb.co/wFjcrRgR/Jenna-Or2.png",
+  "https://i.ibb.co/jZbyPRp4/Jenna-Or3.png"
+];
+document.getElementById("main-img").src = imagenes[Math.floor(Math.random()*imagenes.length)];
+
+/* ── ANIMACIONES ENTRADA ── */
+window.addEventListener("load",()=>{
+  document.querySelectorAll(".reveal").forEach((el,i)=>{
+    setTimeout(()=>el.classList.add("visible"),150+i*200);
   });
-  setTimeout(() => {
-    const dock = document.getElementById("dock");
-    dock.style.transition = "opacity .6s ease, transform .6s ease";
-    dock.style.opacity = "1";
-    dock.style.transform = "translateX(-50%) translateY(0)";
-  }, 150 + 4 * 200 + 100);
+  setTimeout(()=>{
+    const d=document.getElementById("dock");
+    d.style.transition="opacity .6s ease,transform .6s ease";
+    d.style.opacity="1";
+    d.style.transform="translateX(-50%) translateY(0)";
+  },150+4*200+100);
 });
-document.addEventListener("DOMContentLoaded", () => {
-  const dock = document.getElementById("dock");
-  dock.style.opacity = "0";
-  dock.style.transform = "translateX(-50%) translateY(20px)";
+document.addEventListener("DOMContentLoaded",()=>{
+  const d=document.getElementById("dock");
+  d.style.opacity="0";
+  d.style.transform="translateX(-50%) translateY(20px)";
+  cargarAccesosGuardados();
 });
 
-/* ── RELOJ + FECHA ── */
-const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-
+/* ── RELOJ ── */
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 function updateClock(){
-  const now = new Date();
-  const h = String(now.getHours()).padStart(2,"0");
-  const m = String(now.getMinutes()).padStart(2,"0");
-  const s = String(now.getSeconds()).padStart(2,"0");
-  document.getElementById("clock").textContent = `${h}:${m}:${s}`;
-  const dia = DIAS[now.getDay()];
-  const fecha = `${dia}, ${now.getDate()} ${MESES[now.getMonth()]} ${now.getFullYear()}`;
-  document.getElementById("datestr").textContent = fecha;
+  const n=new Date();
+  document.getElementById("clock").textContent=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
+  document.getElementById("datestr").textContent=`${DIAS[n.getDay()]}, ${n.getDate()} ${MESES[n.getMonth()]} ${n.getFullYear()}`;
 }
-setInterval(updateClock,1000);
-updateClock();
+setInterval(updateClock,1000);updateClock();
 
-/* ── FRASE SEGÚN HORA ── */
+/* ── FRASE POR HORA ── */
 function actualizarFrase(){
-  const hora = new Date().getHours();
-  let frase = "";
-  if(hora>=6 && hora<12) frase = "🌅 Buenos días, Edrei";
-  else if(hora>=12 && hora<18) frase = "☀️ Buenas tardes, Edrei";
-  else frase = "🌙 Buenas noches, Edrei";
-  document.getElementById("frase").textContent = frase;
+  const h=new Date().getHours();
+  document.getElementById("frase").textContent=h>=6&&h<12?"🌅 Buenos días":h>=12&&h<18?"☀️ Buenas tardes":"🌙 Buenas noches";
 }
 actualizarFrase();
 
 /* ── BÚSQUEDA ── */
 function doSearch(){
-  const q = document.getElementById("search-input").value.trim();
-  if(q) window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
+  const q=document.getElementById("search-input").value.trim();
+  if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
 }
-document.getElementById("search-input").addEventListener("keydown",e=>{
-  if(e.key==="Enter") doSearch();
-});
+document.getElementById("search-input").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch();});
 
-/* ── CLIMA (Open-Meteo, sin API key) ── */
+/* ── CLIMA ── */
 async function loadWeather(){
   try{
-    const lat = 18.15, lon = -94.44;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relativehumidity_2m,apparent_temperature&timezone=America%2FMexico_City`;
-    const res = await fetch(url);
-    const data = await res.json();
-    const cw = data.current_weather;
-    const temp = Math.round(cw.temperature);
-    const wmo = cw.weathercode;
-
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2,"0");
-    const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}T${hh}:00`;
-    const idx = data.hourly.time.indexOf(dateStr);
-    const humedad = idx >= 0 ? data.hourly.relativehumidity_2m[idx] : null;
-    const sensacion = idx >= 0 ? Math.round(data.hourly.apparent_temperature[idx]) : null;
-
-    const iconMap = {
-      0:"☀️",1:"🌤️",2:"⛅",3:"☁️",
-      45:"🌫️",48:"🌫️",
-      51:"🌦️",53:"🌦️",55:"🌧️",
-      61:"🌧️",63:"🌧️",65:"🌧️",
-      71:"🌨️",73:"🌨️",75:"❄️",
-      80:"🌦️",81:"🌧️",82:"⛈️",
-      95:"⛈️",96:"⛈️",99:"⛈️"
-    };
-    const descMap = {
-      0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",
-      45:"Neblina",48:"Neblina",
-      51:"Llovizna leve",53:"Llovizna",55:"Llovizna fuerte",
-      61:"Lluvia leve",63:"Lluvia moderada",65:"Lluvia fuerte",
-      71:"Nieve leve",73:"Nieve",75:"Nieve intensa",
-      80:"Chubascos",81:"Chubascos fuertes",82:"Chubascos violentos",
-      95:"Tormenta",96:"Tormenta con granizo",99:"Tormenta fuerte"
-    };
-
-    document.getElementById("weather-icon").textContent = iconMap[wmo] || "🌡️";
-    document.getElementById("weather-temp").textContent = `${temp}°C`;
-    document.getElementById("weather-desc").textContent = descMap[wmo] || "Variable";
-
-    let extra = "";
-    if(sensacion !== null) extra += `💧 Se siente ${sensacion}°C`;
-    if(humedad !== null) extra += `  •  💦 ${humedad}% humedad`;
-    document.getElementById("weather-extra").textContent = extra;
-
-  } catch(e){
-    document.getElementById("weather-desc").textContent = "Sin conexión";
-    document.getElementById("weather-icon").textContent = "📡";
-  }
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=18.15&longitude=-94.44&current_weather=true&hourly=relativehumidity_2m,apparent_temperature&timezone=America%2FMexico_City");
+    const d=await r.json();const cw=d.current_weather;
+    const n=new Date();
+    const ds=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}T${String(n.getHours()).padStart(2,"0")}:00`;
+    const idx=d.hourly.time.indexOf(ds);
+    const iM={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️"};
+    const dM={0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",45:"Neblina",48:"Neblina",51:"Llovizna leve",53:"Llovizna",55:"Llovizna fuerte",61:"Lluvia leve",63:"Lluvia moderada",65:"Lluvia fuerte",71:"Nieve leve",73:"Nieve",75:"Nieve intensa",80:"Chubascos",81:"Chubascos fuertes",82:"Chubascos violentos",95:"Tormenta",96:"Tormenta con granizo",99:"Tormenta fuerte"};
+    document.getElementById("weather-icon").textContent=iM[cw.weathercode]||"🌡️";
+    document.getElementById("weather-temp").textContent=`${Math.round(cw.temperature)}°C`;
+    document.getElementById("weather-desc").textContent=dM[cw.weathercode]||"Variable";
+    const sens=idx>=0?Math.round(d.hourly.apparent_temperature[idx]):null;
+    const hum=idx>=0?d.hourly.relativehumidity_2m[idx]:null;
+    document.getElementById("weather-extra").textContent=(sens!==null?`💧 Se siente ${sens}°C`:"")+(hum!==null?`  •  💦 ${hum}% humedad`:"");
+  }catch(e){document.getElementById("weather-desc").textContent="Sin conexión";document.getElementById("weather-icon").textContent="📡";}
 }
 loadWeather();
 
 /* ── FRASES MOTIVACIONALES ── */
-const frases = [
-  "El único modo de hacer un gran trabajo es amar lo que haces. — Steve Jobs",
-  "No cuentes los días, haz que los días cuenten. — Muhammad Ali",
-  "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
-  "Cada día es una nueva oportunidad para cambiar tu vida.",
-  "La disciplina es el puente entre metas y logros. — Jim Rohn",
-  "Cree en ti mismo y todo lo demás encajará.",
-  "El futuro pertenece a quienes creen en la belleza de sus sueños.",
-  "Trabaja duro en silencio, deja que tu éxito haga el ruido.",
-  "No te rindas. Sufres ahora y vivirás el resto de tu vida como un campeón.",
-  "Sé el cambio que quieres ver en el mundo. — Gandhi",
-  "Un río corta la roca no por su fuerza, sino por su persistencia.",
-  "Lo que no te mata te hace más fuerte. — Nietzsche",
-  "La vida es lo que pasa mientras estás ocupado haciendo otros planes.",
-  "Empieza donde estás. Usa lo que tienes. Haz lo que puedas.",
-  "El secreto para salir adelante es comenzar. — Mark Twain",
-];
-
+const frases=["El único modo de hacer un gran trabajo es amar lo que haces. — Steve Jobs","No cuentes los días, haz que los días cuenten. — Muhammad Ali","El éxito es la suma de pequeños esfuerzos repetidos día tras día.","Cada día es una nueva oportunidad para cambiar tu vida.","La disciplina es el puente entre metas y logros. — Jim Rohn","Cree en ti mismo y todo lo demás encajará.","El futuro pertenece a quienes creen en la belleza de sus sueños.","Trabaja duro en silencio, deja que tu éxito haga el ruido.","No te rindas. Sufres ahora y vivirás el resto de tu vida como un campeón.","Sé el cambio que quieres ver en el mundo. — Gandhi","Un río corta la roca no por su fuerza, sino por su persistencia.","Lo que no te mata te hace más fuerte. — Nietzsche","La vida es lo que pasa mientras estás ocupado haciendo otros planes.","Empieza donde estás. Usa lo que tienes. Haz lo que puedas.","El secreto para salir adelante es comenzar. — Mark Twain"];
 function mostrarFrase(){
-  const hoy = new Date();
-  const inicio = new Date(hoy.getFullYear(),0,0);
-  const diff = hoy - inicio;
-  const diaDelAnio = Math.floor(diff / 86400000);
-  const idx = diaDelAnio % frases.length;
-  document.getElementById("motivacion").textContent = `✨ ${frases[idx]}`;
+  const h=new Date(),i=new Date(h.getFullYear(),0,0);
+  document.getElementById("motivacion").textContent=`✨ ${frases[Math.floor((h-i)/86400000)%frases.length]}`;
 }
 mostrarFrase();
+
+/* ════════════════════════════════
+   ACCESOS DIRECTOS PERSONALIZABLES
+   ════════════════════════════════ */
+function getFavicon(url){
+  try{return `https://www.google.com/s2/favicons?sz=64&domain=${new URL(url).hostname}`;}
+  catch{return "https://www.google.com/favicon.ico";}
+}
+
+function crearDockItemCustom(nombre, url, idx){
+  const a=document.createElement("a");
+  a.className="dock-item custom";
+  a.href=url;a.target="_blank";
+  a.innerHTML=`
+    <button class="del-btn" title="Eliminar">✕</button>
+    <div class="dock-img"><img src="${getFavicon(url)}" alt="${nombre}" onerror="this.src='https://www.google.com/favicon.ico'"></div>
+    <span class="dock-label">${nombre}</span>`;
+  // Eliminar con botón
+  a.querySelector(".del-btn").addEventListener("click",e=>{
+    e.preventDefault();e.stopPropagation();
+    if(confirm(`¿Eliminar "${nombre}"?`)){
+      eliminarAcceso(idx);
+    }
+  });
+  // Eliminar con long press en móvil
+  let timer;
+  a.addEventListener("touchstart",()=>{timer=setTimeout(()=>{if(confirm(`¿Eliminar "${nombre}"?`))eliminarAcceso(idx);},600);},{passive:true});
+  a.addEventListener("touchend",()=>clearTimeout(timer),{passive:true});
+  return a;
+}
+
+function cargarAccesosGuardados(){
+  const guardados=JSON.parse(localStorage.getItem("dock_custom")||"[]");
+  const contenedor=document.getElementById("custom-dock-items");
+  contenedor.innerHTML="";
+  guardados.forEach((item,i)=>{
+    contenedor.appendChild(crearDockItemCustom(item.nombre,item.url,i));
+  });
+}
+
+function eliminarAcceso(idx){
+  const guardados=JSON.parse(localStorage.getItem("dock_custom")||"[]");
+  guardados.splice(idx,1);
+  localStorage.setItem("dock_custom",JSON.stringify(guardados));
+  cargarAccesosGuardados();
+}
+
+function abrirModal(){
+  document.getElementById("modal-nombre").value="";
+  document.getElementById("modal-url").value="";
+  document.getElementById("modal-overlay").classList.add("open");
+  setTimeout(()=>document.getElementById("modal-nombre").focus(),100);
+}
+
+function cerrarModal(){
+  document.getElementById("modal-overlay").classList.remove("open");
+}
+
+function guardarAcceso(){
+  const nombre=document.getElementById("modal-nombre").value.trim();
+  let url=document.getElementById("modal-url").value.trim();
+  if(!nombre||!url){alert("Por favor llena ambos campos.");return;}
+  if(!/^https?:\/\//i.test(url))url="https://"+url;
+  const guardados=JSON.parse(localStorage.getItem("dock_custom")||"[]");
+  guardados.push({nombre,url});
+  localStorage.setItem("dock_custom",JSON.stringify(guardados));
+  cargarAccesosGuardados();
+  cerrarModal();
+}
+
+// Cerrar modal al hacer clic fuera
+document.getElementById("modal-overlay").addEventListener("click",e=>{
+  if(e.target===document.getElementById("modal-overlay"))cerrarModal();
+});
+// Enter para guardar en modal
+document.getElementById("modal-url").addEventListener("keydown",e=>{if(e.key==="Enter")guardarAcceso();});
+document.getElementById("modal-nombre").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("modal-url").focus();});
 </script>
 </body>
 </html>
